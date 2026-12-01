@@ -34,7 +34,7 @@ namespace KontoNaMonety
 
             Console.WriteLine("Bankomat nie obsługuje takiego nominału.");
         }
-        
+
         public void Wyplac(KontoBankowe konto, decimal kwota)
         {
 

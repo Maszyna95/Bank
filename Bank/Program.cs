@@ -11,10 +11,11 @@ namespace KontoNaMonety
             KontoBankowe konto = new KontoBankowe();
             Automat automat = new Automat();
             Bankomat bankomat = new Bankomat();
+            KontoBankowe pusteKonto = new KontoBankowe();
 
             bankomat.ZaladujMonety(2m, 10);
             bankomat.ZaladujMonety(5m, 5);
-            
+
             Console.WriteLine("Wrzucaj monety.");
             Console.WriteLine("Dozwolone: 5, 2, 1, 0.5, 0.2, 0.1");
             Console.WriteLine("Wpisz 'koniec', aby zakończyć. ");
@@ -40,7 +41,7 @@ namespace KontoNaMonety
                     automat.WrzucMonete(konto, moneta);
                 }
             }
-            
+
             automat.PokazMonety();
             Console.WriteLine();
             decimal[] historiaWplat = new decimal[1];
@@ -54,6 +55,10 @@ namespace KontoNaMonety
             bankomat.PokazStan();
             Console.WriteLine();
             konto.podsumowanie();
+            
+
+            
+            pusteKonto.PokazHistorieWplat();
 
             // Ładowanie monet
             //bankomat.ZaladujMonety(5m, 10);
@@ -65,4 +70,3 @@ namespace KontoNaMonety
         }
     }
 }
-

@@ -56,13 +56,62 @@ namespace KontoNaMonety
             return _saldo;
         }
 
+        //public void PokazHistorieWplat()
+        //{
+        //    for (int i = 0; i < _historiaWplat.Count; i++)
+        //    {
+        //        Console.WriteLine($"Wpłata {i + 1}: {_historiaWplat[i]} zł");
+        //    }
+
+        //}
         public void PokazHistorieWplat()
         {
-            for(int i = 0; i < _historiaWplat.Count; i++)
+            if (_historiaWplat.Count == 0)
+            {
+                Console.WriteLine("Brak wpłat na koncie.");
+                Console.WriteLine($"Saldo: {_saldo} zł | Suma wpłat: 0 zł | Największa wpłata: 0 zł");
+                return;
+            }
+
+            for (int i = 0; i < _historiaWplat.Count; i++)
             {
                 Console.WriteLine($"Wpłata {i + 1}: {_historiaWplat[i]} zł");
             }
-            
+
+            Console.WriteLine($"Suma wszystkich wpłat: {SumaWplat()} zł");
+            Console.WriteLine($"Aktualne saldo: {_saldo} zł");
+            // Saldo różni się od sumy wpłat, ponieważ saldo uwzględnia również wypłaty z bankomatu,
+            // natomiast historia wpłat zlicza wyłącznie same wpłaty.
+            Console.WriteLine($"Największa wpłata: {NajwiekszaWplata()} zł");
         }
+        public decimal SumaWplat()
+        {
+            decimal suma = 0;
+            foreach (decimal wplata in _historiaWplat)
+            {
+                suma += wplata;
+            }
+            return suma;
+        }
+
+        public decimal NajwiekszaWplata()
+        {
+            if (_historiaWplat.Count == 0)
+            {
+                return 0;
+            }
+
+            decimal max = _historiaWplat[0];
+            foreach (decimal wplata in _historiaWplat)
+            {
+                if (wplata > max)
+                {
+                    max = wplata;
+                }
+            }
+            return max;
+        }
+
+
     }
 }

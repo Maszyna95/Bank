@@ -86,6 +86,26 @@ namespace Bank
 
             Console.WriteLine();
         }
+        public void WrzucGarscMonet(KontoBankowe konto, string[] monety)
+        {
+            decimal sumaGarsci = 0;
+
+            foreach (string monetaTekst in monety)
+            {
+                if (decimal.TryParse(monetaTekst, System.Globalization.CultureInfo.InvariantCulture, out decimal nominal))
+                {
+                    if (nominal == 5m || nominal == 2m || nominal == 1m || nominal == 0.5m || nominal == 0.2m || nominal == 0.1m)
+                    {
+                        sumaGarsci += nominal;
+                    }
+                }
+            }
+
+            if (sumaGarsci > 0)
+            {
+                konto.Wplac(sumaGarsci);
+            }
+        }
 
     }
 }
