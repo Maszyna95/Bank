@@ -34,8 +34,10 @@ namespace KontoNaMonety
 
             Console.WriteLine("Bankomat nie obsługuje takiego nominału.");
         }
+        
         public void Wyplac(KontoBankowe konto, decimal kwota)
         {
+
 
             if (kwota <= 0)
             {
@@ -110,5 +112,27 @@ namespace KontoNaMonety
 
             Console.WriteLine($"Łącznie w bankomacie: {suma} zł");
         }
+        public void ObsluzWyplaty(KontoBankowe konto)
+        {
+            Console.Write("\nCzy chcesz wypłacić pieniądze? (t/n): ");
+            string odpowiedz = Console.ReadLine()?.Trim().ToLower();
+
+            while (odpowiedz == "t")
+            {
+                Console.Write("Ile pieniędzy chcesz wypłacić? ");
+                if (decimal.TryParse(Console.ReadLine(), out decimal kwota))
+                {
+                    Wyplac(konto, kwota);
+                }
+                else
+                {
+                    Console.WriteLine("Nieprawidłowy format kwoty.");
+                }
+
+                Console.Write("\nCzy chcesz wypłacić kolejne pieniądze? (t/n): ");
+                odpowiedz = Console.ReadLine()?.Trim().ToLower();
+            }
+        }
+
     }
 }

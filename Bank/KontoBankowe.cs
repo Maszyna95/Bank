@@ -4,6 +4,8 @@ namespace KontoNaMonety
 {
     internal class KontoBankowe
     {
+
+        private List<decimal> _historiaWplat = new List<decimal>();
         private decimal _saldo;
         private readonly string _numer;
 
@@ -20,9 +22,20 @@ namespace KontoNaMonety
             _licznikKont++;
         }
 
+        public void podsumowanie()
+        {
+            Console.WriteLine($"Numer konta: {_numer}");
+            Console.WriteLine($"Saldo: {_saldo} zł");
+            Console.WriteLine("Historia wpłat:");
+            foreach (var wplata in _historiaWplat)
+            {
+                Console.WriteLine($"- {wplata} zł");
+            }
+        }
         public void Wplac(decimal kwota)
         {
             _saldo += kwota;
+            _historiaWplat.Add(kwota);
         }
         public bool Wyplac(decimal kwota)
         {
@@ -43,9 +56,13 @@ namespace KontoNaMonety
             return _saldo;
         }
 
-        //public decimal PokazHistorieWplat()
-        //{
-
-        //}
+        public void PokazHistorieWplat()
+        {
+            for(int i = 0; i < _historiaWplat.Count; i++)
+            {
+                Console.WriteLine($"Wpłata {i + 1}: {_historiaWplat[i]} zł");
+            }
+            
+        }
     }
 }

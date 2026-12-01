@@ -1,21 +1,20 @@
-﻿using KontoNaMonety;
+﻿using Bank;
+using KontoNaMonety;
 using System;
 
 namespace KontoNaMonety
 {
-    internal class Program
+    internal class Program : Automat
     {
         static void Main(string[] args)
         {
-            KontoBankowe konto1 = new KontoBankowe();
             KontoBankowe konto = new KontoBankowe();
             Automat automat = new Automat();
             Bankomat bankomat = new Bankomat();
 
             bankomat.ZaladujMonety(2m, 10);
             bankomat.ZaladujMonety(5m, 5);
-
-
+            
             Console.WriteLine("Wrzucaj monety.");
             Console.WriteLine("Dozwolone: 5, 2, 1, 0.5, 0.2, 0.1");
             Console.WriteLine("Wpisz 'koniec', aby zakończyć. ");
@@ -38,44 +37,31 @@ namespace KontoNaMonety
 
                 foreach (string moneta in monety)
                 {
-                    automat.WrzucMonete(konto1, moneta);
+                    automat.WrzucMonete(konto, moneta);
                 }
             }
-            Console.WriteLine();
-            Console.WriteLine("=== PODSUMOWANIE ===");
-            Console.WriteLine($"Numer konta: {konto1.Numer}");
-            Console.WriteLine($"Stan konta: {konto1.StanKonta():F2} zł");
-
+            
             automat.PokazMonety();
-            automat.PokazPrzyjmowaneMonety();
+            Console.WriteLine();
+            decimal[] historiaWplat = new decimal[1];
+            List<decimal> ListaHistoriWplat = new List<decimal>();
+            // Wyświetlenie stanu
+            bankomat.ObsluzWyplaty(konto);
 
+            Console.WriteLine("historia wplat:");
+            konto.PokazHistorieWplat();
+            Console.WriteLine();
+            bankomat.PokazStan();
+            Console.WriteLine();
+            konto.podsumowanie();
 
             // Ładowanie monet
-            bankomat.ZaladujMonety(5m, 10);
-            bankomat.ZaladujMonety(2m, 10);
-            bankomat.ZaladujMonety(1m, 10);
-            bankomat.ZaladujMonety(0.5m, 10);
-            bankomat.ZaladujMonety(0.2m, 10);
-            bankomat.ZaladujMonety(0.1m, 10);
-
-            // Wyświetlenie stanu
-            bankomat.PokazStan();
-
-            // Wypłata
-            Console.WriteLine("Ile pieniędzy chcesz wypłacić?");
-            int kwotaDoWyplaty = int.Parse(Console.ReadLine());
-            if (kwotaDoWyplaty <= 0)
-            {
-                Console.WriteLine("Nieprawidłowa kwota do wypłaty.");
-                return;
-            }
-            bankomat.Wyplac(konto1, kwotaDoWyplaty);
-
-
-
-            // Ponowne wyświetlenie stanu
-            bankomat.PokazStan();
-
+            //bankomat.ZaladujMonety(5m, 10);
+            //bankomat.ZaladujMonety(2m, 10);
+            //bankomat.ZaladujMonety(1m, 10);
+            //bankomat.ZaladujMonety(0.5m, 10);
+            //bankomat.ZaladujMonety(0.2m, 10);
+            //bankomat.ZaladujMonety(0.1m, 10);
         }
     }
 }

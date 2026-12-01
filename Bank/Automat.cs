@@ -1,9 +1,10 @@
 ﻿using Bank;
+using KontoNaMonety;
 using System.Globalization;
 
-namespace KontoNaMonety
+namespace Bank
 {
-    internal class Automat
+    internal class Automat 
     {
         private int[] _iloscMonet = new int[6];
 
@@ -20,9 +21,10 @@ namespace KontoNaMonety
 
         int limit = 5;
 
-        // Metoda WrzucMonete
-        public void WrzucMonete(KontoBankowe konto1, string moneta)
+        
+        public void WrzucMonete(KontoBankowe konto, string moneta)
         {
+
             bool czyUdanyParse = decimal.TryParse(
                 moneta,
                 NumberStyles.Number,
@@ -48,7 +50,7 @@ namespace KontoNaMonety
                         return;
                     }
 
-                    konto1.Wplac(wartoscMonety);
+                    konto.Wplac(wartoscMonety);
 
                     _iloscMonet[i]++;
                     _suma += wartoscMonety;
