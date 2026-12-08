@@ -4,12 +4,12 @@ using System;
 
 namespace KontoNaMonety
 {
-    internal class Program : Automat
+    internal class Program : Wplatomat
     {
         static void Main(string[] args)
         {
             KontoBankowe konto = new KontoBankowe();
-            Automat automat = new Automat();
+            Wplatomat automat = new Wplatomat();
             Bankomat bankomat = new Bankomat();
             KontoBankowe pusteKonto = new KontoBankowe();
 
@@ -55,9 +55,9 @@ namespace KontoNaMonety
             bankomat.PokazStan();
             Console.WriteLine();
             konto.podsumowanie();
-            
 
-            
+
+
             pusteKonto.PokazHistorieWplat();
 
             // Ładowanie monet

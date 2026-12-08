@@ -15,12 +15,16 @@ namespace KontoNaMonety
         {
             get { return _numer; }
         }
+        private decimal _sumaWplat;
+        private decimal _najwiekszaWplata;
 
         public KontoBankowe()
         {
             _numer = $"KB{_licznikKont:D4}";
             _licznikKont++;
         }
+        
+       
 
         public void podsumowanie()
         {
@@ -69,7 +73,7 @@ namespace KontoNaMonety
             if (_historiaWplat.Count == 0)
             {
                 Console.WriteLine("Brak wpłat na koncie.");
-                Console.WriteLine($"Saldo: {_saldo} zł | Suma wpłat: 0 zł | Największa wpłata: 0 zł");
+                Console.WriteLine($"Saldo: {_saldo} zł | Suma wpłat: {_sumaWplat} zł | Największa wpłata: {_najwiekszaWplata} zł");
                 return;
             }
 

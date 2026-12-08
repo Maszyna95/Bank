@@ -1,11 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
+using KontoNaMonety;
 using System.Text;
 
-namespace KontoNaMonety
+namespace Bank
 {
-    internal class Bankomat
+    internal class Bankomat : Automat
     {
+        protected override string Nazwa
+        {
+            get { return "Wplatomat"; }
+        }
         private decimal[] _nominaly = { 5m, 2m, 1m, 0.5m, 0.2m, 0.1m };
 
         private int[] _iloscMonet = new int[6];
